@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LeafletMap from '../components/LeafletMap';
+import { getCollection } from 'astro:content';
+
+// Prepare location data
+const cats = await getCollection('cats');
+const locations = cats
+    .filter(cat => cat.data.campus) // Ensure they have a campus/location tied
+    // For demo, we might need real coordinates in schema.
+    // Assuming schema has no lat/lng, we map campus to dummy coords + jitter
+    .map((cat, index) => {
+        const baseCoords = {
+            'north_fourth_ring': [39.989, 116.321],
+            'xueyuan_road': [39.982, 116.345],
+            'waiguan_xiejie': [39.950, 116.400],
+            'other': [39.990, 116.330]
+        }[cat.data.campus] || [39.989, 116.321];
+
+        return {
+            id: cat.slug || cat.id.replace(/\.[^/.]+$/, ""),
+            name: cat.data.name_cn,
+            description: cat.data.status === 'in_school' ? '在校' : '已毕业',
+            lat: baseCoords[0] + (Math.random() - 0.5) * 0.005,
+            lng: baseCoords[1] + (Math.random() - 0.5) * 0.005
+        };
+    });
+---
+
+<Layout title="喵星地图 | 联大喵星档案">
+    <div class="min-h-screen bg-moon-white flex flex-col">
+        <header class="bg-white border-b border-stone-200 p-4 shadow-sm z-10">
+            <div class="container mx-auto flex justify-between items-center">
+                <a href="/" class="flex items-center gap-2 text-ink hover:text-cinnabar transition-colors">
+                    <span class="text-xl">←</span>
+                    <span class="font-serif font-bold">返回名录</span>
+                </a>
+                <h1 class="font-serif font-bold text-lg">喵星领地地图</h1>
+            </div>
+        </header>
+        
+        <main class="flex-1 container mx-auto p-4 flex flex-col lg:flex-row gap-4">
+            <!-- Map Container -->
+            <div class="w-full lg:w-3/4 bg-white rounded-xl shadow-sm border border-stone-200 p-1">
+                 <!-- Client:only is crucial for Leaflet as it needs window -->
+                 <LeafletMap client:only="react" locations={locations} />
+                 
+                 <div class="p-4 text-xs text-stone-500 font-serif">
+                    * 为了保护猫咪安全，部分敏感区域（如幼猫窝）已做模糊化处理。
+                 </div>
+            </div>
+            
+            <!-- Sidebar List -->
+            <div class="w-full lg:w-1/4 flex flex-col gap-3">
+                <div class="bg-rice-paper p-4 rounded-xl border border-stone-200">
+                    <h3 class="font-serif font-bold mb-3 text-cinnabar">常驻据点</h3>
+                    <ul class="space-y-3">
+                        {locations.map(loc => (
+                            <li class="border-b border-stone-100 last:border-0 pb-2 last:pb-0">
+                                <div class="font-bold text-ink">{loc.name}</div>
+                                <div class="text-xs text-stone-500 mt-1">📍 {loc.description}</div>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+</Layout>

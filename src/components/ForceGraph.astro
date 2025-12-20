@@ -1,0 +1,126 @@
+---
+interface Relation {
+  target: string;
+  type: string;
+  desc: string;
+}
+
+interface Props {
+  centerId: string;
+  centerName: string;
+  relations: Relation[];
+  size?: number;
+}
+
+const { centerId, centerName, relations, size = 400 } = Astro.props;
+
+// Prepare node and link data for client-side consumption
+const graphData = {
+  nodes: [
+    { id: centerId, name: centerName, group: 'center' },
+    ...relations.map(r => ({ id: r.target, name: r.target, group: 'target' }))
+  ],
+  links: relations.map(r => ({ source: centerId, target: r.target, type: r.type, desc: r.desc }))
+};
+---
+
+<div class="force-graph-container relative bg-stone-50 rounded-lg border border-stone-200 overflow-hidden" style={`height: ${size}px`}>
+  <div id={`graph-${centerId}`} class="w-full h-full" data-graph={JSON.stringify(graphData)}></div>
+  <div class="absolute bottom-2 right-2 flex flex-col gap-1 text-[10px] text-stone-400">
+      <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cinnabar"></span> 亲密</div>
+      <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-ink"></span> 敌对</div>
+      <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-400"></span> 玩伴</div>
+  </div>
+</div>
+
+<script>
+  import * as d3 from 'd3';
+
+  // Initialize all graphs on the page
+  document.querySelectorAll('[id^="graph-"]').forEach(container => {
+     const data = JSON.parse((container as HTMLElement).dataset.graph || '{}');
+     if (!data.nodes || data.nodes.length === 0) return;
+
+     const width = container.clientWidth;
+     const height = container.clientHeight;
+
+     const svg = d3.select(container)
+       .append('svg')
+       .attr('viewBox', [0, 0, width, height])
+       .attr('width', width)
+       .attr('height', height);
+
+     const simulation = d3.forceSimulation(data.nodes)
+       .force("link", d3.forceLink(data.links).id((d: any) => d.id).distance(100))
+       .force("charge", d3.forceManyBody().strength(-300))
+       .force("center", d3.forceCenter(width / 2, height / 2));
+
+     const link = svg.append("g")
+       .attr("stroke-opacity", 0.6)
+       .selectAll("line")
+       .data(data.links)
+       .join("line")
+       .attr("stroke-width", 2)
+       .attr("stroke", (d: any) => {
+           if (d.type === 'friend') return '#FF4C4C'; // Cinnabar
+           if (d.type === 'enemy') return '#2B2B2B'; // Ink
+           return '#60A5FA'; // Bamboo or Blue
+       });
+
+     const node = svg.append("g")
+       .selectAll("g")
+       .data(data.nodes)
+       .join("g")
+       .call(drag(simulation) as any);
+
+     // Node circles
+     node.append("circle")
+       .attr("r", (d: any) => d.group === 'center' ? 20 : 15)
+       .attr("fill", (d: any) => d.group === 'center' ? '#FF4C4C' : '#FDFBF7')
+       .attr("stroke", '#2B2B2B')
+       .attr("stroke-width", 2);
+
+    // Labels
+     node.append("text")
+       .attr("x", 0)
+       .attr("y", (d: any) => d.group === 'center' ? 35 : 30)
+       .text((d: any) => d.name)
+       .attr("text-anchor", "middle")
+       .attr("class", "text-[10px] font-serif fill-ink select-none");
+
+     simulation.on("tick", () => {
+       link
+         .attr("x1", (d: any) => d.source.x)
+         .attr("y1", (d: any) => d.source.y)
+         .attr("x2", (d: any) => d.target.x)
+         .attr("y2", (d: any) => d.target.y);
+
+       node
+         .attr("transform", (d: any) => `translate(${d.x},${d.y})`);
+     });
+
+     function drag(simulation: any) {
+        function dragstarted(event: any) {
+            if (!event.active) simulation.alphaTarget(0.3).restart();
+            event.subject.fx = event.subject.x;
+            event.subject.fy = event.subject.y;
+        }
+        
+        function dragged(event: any) {
+            event.subject.fx = event.x;
+            event.subject.fy = event.y;
+        }
+        
+        function dragended(event: any) {
+            if (!event.active) simulation.alphaTarget(0);
+            event.subject.fx = null;
+            event.subject.fy = null;
+        }
+        
+        return d3.drag()
+            .on("start", dragstarted)
+            .on("drag", dragged)
+            .on("end", dragended);
+     }
+  });
+</script>

@@ -1,0 +1,126 @@
+---
+interface Props {
+  data: number[]; // Array of 5 values (0-5)
+  labels?: string[];
+  size?: number;
+}
+
+const { 
+  data = [3, 3, 3, 3, 3], 
+  labels = ['亲密', '危险', '活泼', '贪吃', '社交'], 
+  size = 300 
+} = Astro.props;
+
+// Configuration
+const padding = 40;
+const radius = (size - padding * 2) / 2;
+const center = size / 2;
+const maxVal = 5;
+const levels = 5;
+
+// Helper to calculate points
+const getPoint = (value: number, index: number, total: number) => {
+  const angle = (Math.PI * 2 * index) / total - Math.PI / 2;
+  const r = (value / maxVal) * radius;
+  const x = center + r * Math.cos(angle);
+  const y = center + r * Math.sin(angle);
+  return { x, y };
+};
+
+// Generate points for the data polygon
+const points = data.map((val, i) => {
+    const { x, y } = getPoint(val, i, data.length);
+    return `${x},${y}`;
+}).join(' ');
+
+// Generate grid lines
+const grindLines = Array.from({ length: levels }).map((_, i) => {
+    const levelRadius = ((i + 1) / levels) * radius;
+    const levelPoints = Array.from({ length: data.length }).map((__, j) => {
+        const angle = (Math.PI * 2 * j) / data.length - Math.PI / 2;
+        const x = center + levelRadius * Math.cos(angle);
+        const y = center + levelRadius * Math.sin(angle);
+        return `${x},${y}`;
+    }).join(' ');
+    return levelPoints;
+});
+
+// Generate axes
+const axes = Array.from({ length: data.length }).map((_, i) => {
+    const { x, y } = getPoint(maxVal, i, data.length);
+    return { x1: center, y1: center, x2: x, y2: y };
+});
+
+// Generate Label Positions
+const labelPositions = labels.map((label, i) => {
+    const { x, y } = getPoint(maxVal + 1.2, i, data.length); // Push out slightly
+    return { x, y, label };
+});
+---
+
+<div class="relative flex items-center justify-center font-serif text-ink" style={`width: ${size}px; height: ${size}px;`}>
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} class="overflow-visible">
+        <!-- Background Grid -->
+        {grindLines.map((points, i) => (
+            <polygon 
+                points={points} 
+                fill={i === levels - 1 ? "rgba(255, 76, 76, 0.02)" : "transparent"} 
+                stroke="#E5E7EB" 
+                stroke-width="1" 
+                stroke-dasharray="2,2"
+            />
+        ))}
+
+        <!-- Axes -->
+        {axes.map(axis => (
+            <line 
+                x1={axis.x1} 
+                y1={axis.y1} 
+                x2={axis.x2} 
+                y2={axis.y2} 
+                stroke="#E5E7EB" 
+                stroke-width="1" 
+            />
+        ))}
+
+        <!-- Data Polygon -->
+        <polygon 
+            points={points} 
+            fill="rgba(255, 76, 76, 0.2)" 
+            stroke="#FF4C4C" 
+            stroke-width="2" 
+            class="drop-shadow-sm transition-all duration-1000 ease-out origin-center animate-radar-grow"
+        />
+
+        <!-- Data Points -->
+        {data.map((val, i) => {
+            const { x, y } = getPoint(val, i, data.length);
+            return (
+                <circle cx={x} cy={y} r="3" fill="#FF4C4C" class="animate-ping-slow" />
+            );
+        })}
+        
+        <!-- Labels -->
+        {labelPositions.map((pos) => (
+            <text 
+                x={pos.x} 
+                y={pos.y} 
+                text-anchor="middle" 
+                dominant-baseline="middle" 
+                class="text-xs fill-stone-500 font-serif"
+            >
+                {pos.label}
+            </text>
+        ))}
+    </svg>
+</div>
+
+<style>
+    @keyframes radar-grow {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+    .animate-radar-grow {
+        animation: radar-grow 1s ease-out forwards;
+    }
+</style>

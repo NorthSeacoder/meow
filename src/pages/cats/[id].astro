@@ -1,0 +1,232 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SealButton from '../../components/ui/SealButton.astro';
+import LatticeCard from '../../components/ui/LatticeCard.astro';
+import RadarChart from '../../components/RadarChart.astro';
+import ForceGraph from '../../components/ForceGraph.astro';
+import AudioPlayer from '../../components/AudioPlayer.astro';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const cats = await getCollection('cats');
+  return cats.map(cat => ({
+    params: { id: cat.slug || cat.id.replace(/\.[^/.]+$/, "") },
+    props: { cat },
+  }));
+}
+
+interface Props {
+  cat: CollectionEntry<'cats'>;
+}
+
+const { cat } = Astro.props;
+const { data, id } = cat;
+const { Content } = await cat.render();
+
+const statusMap: Record<string, { label: string; color: string }> = {
+  in_school: { label: '在校', color: 'text-bamboo border-bamboo' },
+  graduated: { label: '毕业', color: 'text-glazed border-glazed' },
+  suspended: { label: '休学', color: 'text-ash border-ash' },
+  meow_planet: { label: '喵星', color: 'text-ink border-ink' },
+};
+const statusInfo = statusMap[data.status] || statusMap.in_school;
+
+const campusMap: Record<string, string> = {
+    north_fourth_ring: '北四环校区',
+    xueyuan_road: '学院路校区',
+    waiguan_xiejie: '外馆斜街校区',
+    other: '其他校区'
+};
+
+// Radar Chart Data preparation (Client-side rendering needed later)
+const radarData = {
+    affinity: data.personality.affinity_score,
+    danger: data.personality.danger_score,
+    // Add dummy values for other stats if not in schema yet, or map efficiently
+    activity: 3, 
+    hunger: 4,
+    social: 3
+};
+---
+
+<Layout title={`${data.name_cn} | 联大喵星档案`}>
+  <div class="min-h-screen bg-rice-paper relative overflow-hidden">
+    <!-- Background Decor -->
+    <div class="fixed top-0 left-0 w-full h-full opacity-5 pointer-events-none z-0" style="background-image: url('/noise.png');"></div>
+    <div class="fixed -right-20 top-20 text-[20rem] font-serif text-stone-100 font-bold select-none z-0 writing-vertical-rl opacity-50">
+        {data.name_cn.charAt(0)}
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full p-4 z-50 flex justify-between items-center bg-rice-paper/80 backdrop-blur-md border-b border-stone-200/50">
+        <a href="/" class="flex items-center gap-2 text-ink hover:text-cinnabar transition-colors">
+            <span class="text-xl">←</span>
+            <span class="font-serif font-bold">返回名录</span>
+        </a>
+        <div class="text-sm text-stone-400 font-serif">NO. {cat.id}</div>
+    </nav>
+
+    <main class="relative z-10 pt-24 pb-20 container mx-auto px-4 max-w-4xl">
+        
+        <!-- Header Section: The Scroll Header -->
+        <header class="flex flex-col md:flex-row gap-8 md:gap-16 mb-16 items-start">
+            <!-- Left: Image & Seal -->
+            <div class="w-full md:w-1/2 relative group">
+                <div class="aspect-[3/4] rounded-lg overflow-hidden border-4 border-white shadow-2xl relative">
+                    {data.avatar_url ? (
+                        <img src={data.avatar_url} alt={data.name_cn} class="w-full h-full object-cover" transition:name={`image-${cat.id}`} />
+                    ) : (
+                        <div class="w-full h-full bg-stone-200 flex items-center justify-center text-stone-400">暂无影像</div>
+                    )}
+                    
+                    <!-- Status Seal (Large) -->
+                    <div class={`absolute -bottom-6 -right-6 w-24 h-24 rounded-full border-4 bg-rice-paper flex items-center justify-center shadow-lg rotate-12 ${statusInfo.color}`}>
+                        <div class={`w-20 h-20 rounded-full border-2 border-dashed flex items-center justify-center`}>
+                             <span class="font-serif font-bold text-2xl writing-vertical-rl">{statusInfo.label}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Vertical Info -->
+            <div class="w-full md:w-1/2 pt-8 md:pt-0 flex flex-row-reverse md:flex-row justify-between md:justify-start gap-8">
+                <!-- Name (Vertical) -->
+                <div class="h-64 md:h-96 flex flex-col items-center justify-start writing-vertical-rl text-orientation-upright">
+                    <h1 class="text-5xl md:text-7xl font-serif font-bold text-ink tracking-widest leading-normal">
+                        {data.name_cn}
+                    </h1>
+                    {data.name_en && <span class="text-stone-400 text-sm tracking-widest mt-4 font-sans rotate-90 md:rotate-0">{data.name_en}</span>}
+                </div>
+
+                <!-- Basic Stats -->
+                <div class="flex flex-col gap-6 pt-4">
+                    <div class="font-serif">
+                        <span class="text-stone-400 text-xs block mb-1">校区</span>
+                        <span class="text-xl border-b-2 border-cinnabar/30 pb-1">{campusMap[data.campus]}</span>
+                    </div>
+                    <div class="font-serif">
+                        <span class="text-stone-400 text-xs block mb-1">花色</span>
+                        <span class="text-lg">{data.physical_traits.coat_color}</span>
+                    </div>
+                    <div class="font-serif">
+                        <span class="text-stone-400 text-xs block mb-1">生日 (估)</span>
+                        <span class="text-lg">{data.physical_traits.birthday_estimated || '未知'}</span>
+                    </div>
+                    
+                    <div class="mt-4 flex gap-2">
+                        {data.physical_traits.is_sterilized && (
+                            <span class="px-3 py-1 bg-bamboo/10 text-bamboo text-xs rounded-full border border-bamboo/20">已绝育</span>
+                        )}
+                        <span class="px-3 py-1 bg-ink/5 text-ink text-xs rounded-full border border-ink/10">{data.physical_traits.gender === 'male' ? '公' : '母'}</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Sections -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Section 1: Personality (Radar Chart) -->
+            <LatticeCard className="md:col-span-1 min-h-[300px]">
+                <h3 class="font-serif text-xl font-bold mb-4 flex items-center gap-2">
+                    <span class="text-cinnabar">✦</span> 性格雷达
+                </h3>
+                <div class="flex flex-col items-center justify-center min-h-[16rem]">
+                    <RadarChart 
+                        data={[
+                            radarData.affinity, 
+                            radarData.danger, 
+                            radarData.activity, 
+                            radarData.hunger, 
+                            radarData.social
+                        ]} 
+                        labels={['亲密', '危险', '活泼', '贪吃', '社交']}
+                        size={250}
+                    />
+                </div>
+                <div class="mt-4 flex flex-wrap gap-2 justify-center">
+                    {data.personality.tags.map(tag => (
+                        <span class="text-xs px-2 py-1 bg-white border border-stone-200 rounded text-stone-600 font-serif">#{tag}</span>
+                    ))}
+                </div>
+            </LatticeCard>
+
+            <!-- Section 2: Story/Bio -->
+            <LatticeCard className="md:col-span-1">
+                 <h3 class="font-serif text-xl font-bold mb-4 flex items-center gap-2">
+                    <span class="text-cinnabar">✦</span> 档案记录
+                </h3>
+                <div class="prose prose-stone prose-sm font-serif leading-relaxed text-justify mb-6">
+                    <Content />
+                </div>
+                
+                <!-- Audio Player -->
+                <div class="border-t border-stone-100 pt-4">
+                     <p class="text-xs text-stone-400 mb-2">声音采样</p>
+                     <AudioPlayer src="/meow_sample.mp3" />
+                </div>
+            </LatticeCard>
+
+            <!-- Section 3: Relations -->
+            <LatticeCard className="md:col-span-2">
+                <h3 class="font-serif text-xl font-bold mb-4 flex items-center gap-2">
+                    <span class="text-cinnabar">✦</span> 喵际关系
+                </h3>
+                {data.relations && data.relations.length > 0 ? (
+                    <div class="flex flex-col md:flex-row gap-8">
+                         <!-- Graph Visualization -->
+                         <div class="w-full md:w-2/3">
+                             <ForceGraph 
+                                centerId={cat.id} 
+                                centerName={data.name_cn} 
+                                relations={data.relations.map(r => ({ target: r.target_cat_id, type: r.relation_type, desc: r.description || '' }))} 
+                            />
+                         </div>
+                         
+                         <!-- List view -->
+                         <div class="w-full md:w-1/3 flex flex-col gap-3 max-h-[400px] overflow-y-auto">
+                            {data.relations.map(rel => (
+                                <div class="flex items-center gap-3 p-3 bg-white rounded border border-stone-100 shadow-sm">
+                                    <div class={`w-2 h-full self-stretch rounded-l ${rel.relation_type === 'friend' ? 'bg-cinnabar' : 'bg-ink'}`}></div>
+                                    <div>
+                                        <div class="text-sm font-bold font-serif">{rel.target_cat_id}</div>
+                                        <div class="text-xs text-stone-500">{rel.relation_type} | {rel.description}</div>
+                                    </div>
+                                </div>
+                            ))}
+                         </div>
+                    </div>
+                ) : (
+                    <p class="text-stone-400 text-sm">暂无社交记录，是一只独狼。</p>
+                )}
+            </LatticeCard>
+
+        </div>
+
+    </main>
+  </div>
+</Layout>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    // Using Thing as a generic fallback for Animal since Person isn't accurate
+    "@type": "Thing",
+    "name": data.name_cn,
+    "alternateName": data.name_en,
+    "description": `联大喵星档案：${data.name_cn}，${campusMap[data.campus] || data.campus}的${data.status === 'in_school' ? '在校' : '毕业'}猫咪。`,
+    "image": data.avatar_url,
+    "identifier": id
+  }
+})} />
+
+<style>
+  .writing-vertical-rl {
+    writing-mode: vertical-rl;
+  }
+  .text-orientation-upright {
+    text-orientation: upright;
+  }
+</style>

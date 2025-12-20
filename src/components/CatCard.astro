@@ -1,0 +1,75 @@
+---
+interface Props {
+  cat: any;
+}
+
+const { cat } = Astro.props;
+const { data, id } = cat;
+
+// Status styling map
+const statusStyles = {
+    'in_school': { text: '在校', color: 'text-bamboo', border: 'border-bamboo' },
+    'graduated': { text: '毕业', color: 'text-glazed', border: 'border-glazed' },
+    'suspended': { text: '休学', color: 'text-stone-400', border: 'border-stone-400' },
+    'meow_planet': { text: '喵星', color: 'text-stone-300', border: 'border-stone-300' },
+};
+
+const statusInfo = statusStyles[data.status as keyof typeof statusStyles] || statusStyles['in_school'];
+
+const campusMap: Record<string, string> = {
+    north_fourth_ring: '北四环校区',
+    xueyuan_road: '学院路校区',
+    waiguan_xiejie: '外馆斜街校区',
+    other: '其他校区'
+};
+
+const catId = cat.slug || id.replace(/\.[^/.]+$/, "");
+---
+
+<a href={`/cats/${catId}`} class="block group relative transition-transform hover:-translate-y-1 duration-300">
+  <div class="bg-rice-paper rounded-lg overflow-hidden shadow-sm hover:shadow-md border border-stone-200">
+     <!-- Image Container -->
+     <div class="aspect-[3/4] overflow-hidden bg-stone-100 relative">
+        {data.avatar_url || `/images/cats/${catId}/avatar.webp` ? (
+            <img 
+              src={data.avatar_url || `/images/cats/${catId}/avatar.webp`} 
+              alt={data.name_cn} 
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+              loading="lazy"
+              decoding="async"
+            />
+        ) : (
+             <div class="w-full h-full flex flex-col items-center justify-center text-stone-300">
+                <span class="text-4xl opacity-50">🐱</span>
+                <span class="text-xs mt-2">暂无影像</span>
+             </div>
+        )}
+        
+        <!-- Status Seal -->
+        <div class="absolute top-3 right-3 z-10">
+             <div class={`w-10 h-10 rounded-full border-2 flex items-center justify-center font-serif text-xs font-bold -rotate-12 bg-white/90 backdrop-blur-sm shadow-sm ${statusInfo.color} ${statusInfo.border}`}>
+                {statusInfo.text}
+             </div>
+        </div>
+     </div>
+     
+     <!-- Info Block -->
+     <div class="p-4">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-serif font-bold text-ink group-hover:text-cinnabar transition-colors">{data.name_cn}</h3>
+            {data.name_en && <span class="text-xs text-stone-400 font-serif translate-y-1">{data.name_en}</span>}
+        </div>
+        
+        <p class="text-xs text-stone-500 mb-3 flex items-center gap-1">
+            <span class="inline-block w-1 h-1 rounded-full bg-stone-300"></span>
+            {campusMap[data.campus] || data.campus}
+        </p>
+        
+        <div class="flex flex-wrap gap-1.5">
+           {data.personality.tags.slice(0, 3).map((tag: any) => (
+              <span class="text-[10px] px-1.5 py-0.5 bg-stone-100 text-stone-600 rounded-sm border border-stone-200">{tag}</span>
+           ))}
+        </div>
+     </div>
+  </div>
+</a>
