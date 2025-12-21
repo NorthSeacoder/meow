@@ -9,6 +9,7 @@ const catsCollection = defineCollection({
     nicknames: z.array(z.string()).optional(),
     status: z.enum(['in_school', 'graduated', 'suspended', 'meow_planet']),
     campus: z.enum(['north_fourth_ring', 'xueyuan_road', 'waiguan_xiejie', 'other']),
+    resident_point: z.string().optional(),
     avatar_url: z.string().optional(),
     physical_traits: z.object({
       coat_color: z.enum(['solid', 'tabby', 'orange', 'cow', 'calico', 'other']),

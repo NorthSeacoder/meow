@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>联大喵星档案_创业计划书</title>
+    <style>
+        /* --- 打印与排版核心规范 --- */
+        @page {
+            size: A4;
+            margin: 2.5cm 2cm; /* 上下2.5cm，左右2cm的标准公文边距 */
+        }
+        
+        body {
+            /* 核心要求：宋体，小四(12pt)，固定行距20磅 */
+            font-family: "SimSun", "Songti SC", "STSong", serif;
+            font-size: 12pt; 
+            line-height: 20pt; 
+            color: #000;
+            margin: 0;
+            padding: 0;
+            background: white;
+            text-align: justify; /* 两端对齐，看起来更正式 */
+        }
+
+        /* --- 标题层级 --- */
+        h1 {
+            /* 一级标题：黑体，三号(16pt)，居中 */
+            font-family: "SimHei", "Heiti SC", sans-serif;
+            font-size: 16pt;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20pt;
+            margin-bottom: 20pt;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            /* 二级标题：黑体，小四加粗 */
+            font-family: "SimHei", "Heiti SC", sans-serif;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 15pt;
+            margin-bottom: 10pt;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            /* 三级标题：楷体，小四加粗 */
+            font-family: "KaiTi", "Kaiti SC", serif;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 10pt;
+            margin-bottom: 5pt;
+        }
+
+        /* --- 封面样式 --- */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 90vh; /* 占满第一页 */
+            text-align: center;
+            page-break-after: always; /* 强制换页 */
+        }
+
+        .cover-title {
+            font-family: "SimHei", sans-serif;
+            font-size: 26pt; /* 一号 */
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .cover-subtitle {
+            font-family: "KaiTi", serif;
+            font-size: 18pt; /* 小二 */
+            margin-bottom: 100px;
+        }
+
+        .cover-info {
+            font-family: "SimSun", serif;
+            font-size: 16pt; /* 三号 */
+            line-height: 2.5;
+            text-align: left;
+            margin-left: 20px;
+        }
+
+        /* --- 目录样式 --- */
+        .toc {
+            page-break-after: always;
+        }
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dotted #ccc;
+            margin-bottom: 5px;
+        }
+
+        /* --- 表格样式 --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 10.5pt; /* 五号字，表格内容可以稍小 */
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        /* --- 辅助类 --- */
+        .page-break {
+            page-break-after: always;
+        }
+        
+        .indent {
+            text-indent: 2em; /* 首行缩进两个字符 */
+        }
+
+        .section-header {
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        
+        /* 占位图样式 (模拟插入的图片) */
+        .placeholder-img {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            border: 1px dashed #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            margin: 15px 0;
+            font-family: sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover-page">
+        <div style="margin-bottom: 80px;">
+            <p style="font-size: 16pt; font-family: SimHei;">北京联合大学 2025 年秋季学期</p>
+            <p style="font-size: 16pt; font-family: SimHei;">《创新创业基础及实践》课程考核作业</p>
+        </div>
+
+        <div class="cover-title">联大喵星档案</div>
+        <div class="cover-subtitle">基于 AIGC 与数字化社群的校园流浪动物共治与文创孵化平台</div>
+
+        <div class="cover-info">
+            <div>项 目 负 责 人：曹红宇</div>
+            <div>学&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;号：2024070951007</div>
+            <div>所&nbsp;&nbsp;在&nbsp;&nbsp;学&nbsp;&nbsp;院：[您的学院]</div>
+            <div>指&nbsp;&nbsp;导&nbsp;&nbsp;教&nbsp;&nbsp;师：[指导老师姓名]</div>
+            <div>提&nbsp;&nbsp;交&nbsp;&nbsp;日&nbsp;&nbsp;期：2025 年 12 月 20 日</div>
+        </div>
+    </div>
+
+    <div class="toc">
+        <h1>目 录</h1>
+        <div class="toc-item"><span>一、 计划摘要 (Executive Summary)</span><span>1</span></div>
+        <div class="toc-item"><span>二、 项目背景与问题分析</span><span>2</span></div>
+        <div class="toc-item"><span>三、 创意与解决方案 (产品与技术)</span><span>4</span></div>
+        <div class="toc-item"><span>四、 市场与竞争分析</span><span>6</span></div>
+        <div class="toc-item"><span>五、 商业模式</span><span>8</span></div>
+        <div class="toc-item"><span>六、 营销策略</span><span>9</span></div>
+        <div class="toc-item"><span>七、 基本运营情况</span><span>10</span></div>
+        <div class="toc-item"><span>八、 财务分析</span><span>11</span></div>
+        <div class="toc-item"><span>九、 风险分析与对策</span><span>12</span></div>
+        <div class="toc-item"><span>十、 创业团队介绍</span><span>13</span></div>
+    </div>
+
+    <h1>一、 计划摘要 (Executive Summary)</h1>
+    <div class="indent">
+        <p><strong>项目背景：</strong>随着高校校园生态环境的改善，流浪猫数量激增。传统的校园流浪动物管理存在信息不对称、过度投喂引发卫生问题、绝育资金匮乏等痛点，亟需一套科学、可持续的治理方案。</p>
+        <p><strong>项目简介：</strong>“联大喵星档案”是一个集“数字化管理+情感化运营”于一体的校园流浪猫共治平台。项目利用 Next.js 与 React 技术栈搭建校园猫咪动态数据库小程序，实现猫咪身份建档、健康状态可视化追踪及科学投喂引导。</p>
+        <p><strong>核心创新：</strong>团队创新性地引入 AIGC（生成式人工智能）技术，建立了一套专属的“国风猫咪”提示词工程库，利用 Midjourney 与 Stable Diffusion 低成本孵化高质量文创 IP。通过线上小程序发售数字藏品与实体周边（如徽章、帆布袋），实现“以商养善”的商业闭环，解决了传统公益项目造血能力差的难题。</p>
+        <p><strong>愿景目标：</strong>本项目旨在打造一个可复制的高校人宠和谐共处样板。预计首年覆盖北联大主要校区，积累 5000+ 活跃用户，实现文创营收 4 万元，并将利润用于完成校内 80% 流浪猫的绝育与免疫工作，构建智慧校园生态文明新名片。</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>二、 项目背景与问题分析 (Problem & Need)</h1>
+    
+    <h2>2.1 目标用户画像</h2>
+    <div class="indent">
+        <p>本项目主要服务于三类人群：</p>
+        <p>1. <strong>核心用户（学生群体）：</strong>北京联合大学在校生，尤其是 00 后群体。他们普遍喜爱宠物，具有强烈的同理心，但缺乏科学的救助知识，且容易产生冲动性投喂行为。</p>
+        <p>2. <strong>管理相关方（后勤与安保）：</strong>负责维护校园环境与秩序。他们面临流浪猫叫春扰民、伤人风险及食物残渣引鼠等棘手问题，急需有效的管理辅助手段。</p>
+        <p>3. <strong>潜在消费者（校友及爱宠人士）：</strong>虽不在校内，但对母校有情感连接，愿意通过购买具有校园文化特色的文创产品来支持公益事业。</p>
+    </div>
+
+    <h2>2.2 核心痛点分析</h2>
+    <div class="indent">
+        <p>经过对北联大校内流浪猫现状的实地调研与学生访谈，我们发现目前存在三大核心痛点：</p>
+        <h3>痛点一：信息孤岛导致的管理低效</h3>
+        <p>目前校内流浪猫信息仅靠学生社群口口相传，缺乏系统性记录。例如，某只猫是否已经绝育、是否刚打过疫苗、是否有过伤人记录，普通学生无从知晓。这直接导致了资源浪费（重复投喂）和安全隐患（误触生病猫只）。</p>
+        
+        <h3>痛点二：非科学投喂引发环境与健康双重危机</h3>
+        <p>许多富有爱心的同学喜欢购买劣质火腿肠或剩饭进行投喂。这种高油高盐的食物不仅导致猫咪患上口炎、肾衰竭，残留的食物残渣更污染了校园环境，遭到后勤部门的清理驱赶，引发“人猫矛盾”。</p>
+
+        <h3>痛点三：TNR（抓捕-绝育-放归）资金链断裂</h3>
+        <p>控制流浪猫数量最有效的手段是绝育。然而，单只母猫的绝育费用约为 300-500 元。传统的爱心社团仅靠收取少量会费或募捐，难以支撑庞大的医疗开支，导致流浪猫呈几何级数繁殖，陷入恶性循环。</p>
+    </div>
+
+    <h2>2.3 市场需求</h2>
+    <div class="indent">
+        <p>基于上述痛点，市场迫切需要一套解决方案：</p>
+        <p>1. <strong>数字化工具需求：</strong>一个能像“查课表”一样方便的工具，随时查询猫咪档案和状态。</p>
+        <p>2. <strong>情感宣泄与归属需求：</strong>学生需要一个正规、有趣的渠道释放爱心，并获得社交认同（如“云养猫”勋章）。</p>
+        <p>3. <strong>可持续的资金造血需求：</strong>摆脱单纯的“乞讨式”募捐，通过提供有价值的产品（文创）来换取公益资金。</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>三、 创意与解决方案 (Solution & Product)</h1>
+
+    <h2>3.1 产品架构：数字化档案平台（小程序/H5）</h2>
+    <div class="indent">
+        <p>本项目基于 <strong>Next.js + React</strong> 框架开发“联大喵星档案”小程序，作为连接学生、猫咪与管理的数字化枢纽。核心功能如下：</p>
+        
+        <div class="placeholder-img">[此处插入小程序界面 UI 设计图：首页与详情页]</div>
+
+        <h3>(1) 猫咪数字身份证 (Cat Profile)</h3>
+        <p>每一只校猫拥有独立的档案页，包含高清照片、名字、出没区域、绝育状态（已绝育/未绝育）及性格标签（如#高冷 #亲人）。</p>
+
+        <h3>(2) 科学投喂引导系统</h3>
+        <p>引入“虚拟饱腹感”进度条功能。当某只猫咪当日被投喂次数达到上限，系统会提示“已吃饱”，并在地图上通过颜色标记（红色代表勿喂，绿色代表可喂），有效防止过度投喂。</p>
+
+        <h3>(3) LBS 喵星地图</h3>
+        <p>基于地理位置服务，标注校内合规投喂点及猫咪常驻区域，方便新生快速了解校园生态。</p>
+    </div>
+
+    <h2>3.2 核心技术：AIGC 赋能文创体系</h2>
+    <div class="indent">
+        <p>针对传统社团设计能力弱、成本高的问题，团队利用 AIGC 技术构建核心竞争力。</p>
+        
+        <h3>(1) 国风 IP 提示词工程库</h3>
+        <p>团队自研了一套基于 Midjourney 的 Prompt（提示词）模板，将“北联大校园地标”与“国风猫咪”元素融合。例如，生成“身穿汉服的橘猫在图书馆前读书”的图像，既保留了校猫特征，又赋予了文化内涵。</p>
+
+        <h3>(2) 低成本快速迭代</h3>
+        <p>相比传统手绘设计需 3-5 天/张的周期，AIGC 可实现“分钟级”出图。这意味着我们可以紧跟校园热点（如期末考试、运动会、毕业季），快速推出“考神猫”、“运动猫”等主题文创，极大地降低了试错成本。</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>四、 市场与竞争分析 (Market Analysis)</h1>
+
+    <h2>4.1 宏观环境分析 (PEST)</h2>
+    <div class="indent">
+        <p><strong>政策 (Policy)：</strong>2025 年国家进一步推动“数字中国”与高校智慧校园建设；《动物防疫法》修订后，对流浪动物的科学管理提出了更高要求，高校作为文明窗口，治理需求迫切。</p>
+        <p><strong>社会 (Social)：</strong>“吸猫”已成为 Z 世代的社交货币。《2024 年中国宠物行业白皮书》显示，大学生群体对流浪动物救助的关注度高达 85%，且付费意愿强烈。</p>
+        <p><strong>技术 (Technology)：</strong>AIGC 技术的爆发使得高质量文创设计的边际成本趋近于零，为小团队低成本运作提供了可能。</p>
+    </div>
+
+    <h2>4.2 市场规模测算</h2>
+    <div class="indent">
+        <ul>
+            <li><strong>TAM (总潜在市场)：</strong>全国高校流浪动物文创与公益市场。按 3000 所高校计算，规模约为 5 亿元。</li>
+            <li><strong>SAM (可服务市场)：</strong>北京市高校市场。</li>
+            <li><strong>SOM (可获得市场)：</strong>北京联合大学校内及周边市场。按在校生 2 万人，渗透率 20%，年人均消费 50 元计算，首年目标市场规模约为 20 万元。</li>
+        </ul>
+    </div>
+
+    <h2>4.3 竞争态势分析 (SWOT)</h2>
+    <table>
+        <tr>
+            <th width="50%">优势 (Strengths)</th>
+            <th width="50%">劣势 (Weaknesses)</th>
+        </tr>
+        <tr>
+            <td>
+                1. 团队具备 React/Next.js 全栈开发能力，产品自研。<br>
+                2. 掌握 AIGC 提示词工程，设计成本接近零。<br>
+                3. 深耕校园，拥有第一手猫咪数据。
+            </td>
+            <td>
+                1. 团队成员均为在校生，时间精力受限。<br>
+                2. 缺乏大规模供应链管理经验。<br>
+                3. 初始资金较少。
+            </td>
+        </tr>
+        <tr>
+            <th>机会 (Opportunities)</th>
+            <th>威胁 (Threats)</th>
+        </tr>
+        <tr>
+            <td>
+                1. 北联大“应用型大学”定位支持双创项目。<br>
+                2. 银发经济与宠物经济交叉，社会关注度高。<br>
+                3. 校园数字化转型红利。
+            </td>
+            <td>
+                1. 校园外卖平台可能推出类似公益活动抢占流量。<br>
+                2. 舆论风险（如流浪猫伤人事件波及平台）。
+            </td>
+        </tr>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h1>五、 商业模式 (Business Model)</h1>
+    <div class="indent">
+        <p>本项目采用<strong>“社会企业 (Social Enterprise)”</strong>模式，即用商业手段解决社会问题，实现自我造血。</p>
+    </div>
+
+    <h2>5.1 价值主张</h2>
+    <div class="indent">
+        <p><strong>对学生：</strong>提供有趣的云养猫体验与高颜值的国风文创，满足社交与情感需求。</p>
+        <p><strong>对学校：</strong>提供零成本的流浪动物数字化管理方案，提升校园环境治理水平。</p>
+    </div>
+
+    <h2>5.2 收入模型</h2>
+    <div class="indent">
+        <p><strong>1. 实体文创销售（占收比 60%）：</strong>销售基于校猫 IP 的帆布袋、徽章、日历等。利用“按需打印 (POD)”模式，零库存压力。</p>
+        <p><strong>2. 数字权益订阅（占收比 30%）：</strong>推出“守护人”会员（6 元/月），权益包括查看猫咪高清写真、解锁隐藏剧情、获得电子勋章。</p>
+        <p><strong>3. B 端流量合作（占收比 10%）：</strong>校园周边宠物医院、猫咖在小程序内的精准广告投放。</p>
+    </div>
+
+    <h2>5.3 成本结构</h2>
+    <div class="indent">
+        <p><strong>固定成本：</strong>服务器租赁费（初期使用 Vercel 免费版，后期约 500 元/年）、域名费用。</p>
+        <p><strong>变动成本：</strong>文创产品制作成本（约占售价 40%）、流浪猫绝育医疗费（约占利润 50%）。</p>
+    </div>
+
+    <h1>六、 营销策略 (Marketing Strategy)</h1>
+
+    <h2>6.1 种子用户获取：私域裂变</h2>
+    <div class="indent">
+        <p>利用团队自建的校园垂直自媒体账号，在小红书、微信朋友圈发起“寻找联大锦鲤（狸）”活动。学生上传拍摄的校猫照片即可获得内测邀请码，首周目标获取 500 名种子用户。</p>
+    </div>
+
+    <h2>6.2 内容营销：AIGC 驱动的情感共鸣</h2>
+    <div class="indent">
+        <p>利用 AIGC 技术，每周生成一组“校猫拟人化”国风壁纸，发布于小红书与表白墙。例如，将图书馆常驻的橘猫塑造成“进京赶考的书生”形象，引发考研学生共鸣与转发，建立“校猫 IP = 联大吉祥物”的品牌认知。</p>
+    </div>
+
+    <h2>6.3 线下体验营销</h2>
+    <div class="indent">
+        <p>在北联大食堂门口举办“撸猫即正义”快闪展。展示绝育前后的猫咪对比照，现场义卖文创，扫描小程序码即可免费领取电子版“猫咪图鉴”，将线下流量高效导入线上平台。</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>七、 基本运营情况 (Operations)</h1>
+    
+    <div class="indent">
+        <h3>阶段一：平台开发与数据采集（第 1-2 个月）</h3>
+        <p><strong>技术侧：</strong>完成小程序 V1.0 开发，核心功能包括档案录入与地图展示。</p>
+        <p><strong>运营侧：</strong>组建志愿者团队，对全校流浪猫进行“猫口普查”，建立初始档案库（约 30-50 只）。</p>
+
+        <h3>阶段二：文创上线与商业闭环（第 3-6 个月）</h3>
+        <p>上线首批 3 款 AIGC 文创产品（徽章、贴纸、帆布袋）。与学校附近的“瑞派宠物医院”签署合作协议，利用文创利润启动首批 10 只猫的 TNR（绝育）行动。</p>
+
+        <h3>阶段三：模式复制与推广（第 6-12 个月）</h3>
+        <p>将系统开源或 SaaS 化，向北京其他高校（如对外经贸、北服）推广“联大模式”，形成高校流浪动物救助联盟。</p>
+    </div>
+
+    <h1>八、 财务分析 (Financial Analysis)</h1>
+    <p style="text-align: center; font-size: 10pt; color: #666;">（注：以下数据基于首年保守预估，单位：人民币元）</p>
+    
+    <h2>8.1 预计第一年利润表</h2>
+    <table>
+        <tr>
+            <th>项目 (Item)</th>
+            <th>金额 (Amount)</th>
+            <th>备注</th>
+        </tr>
+        <tr>
+            <td><strong>一、营业收入</strong></td>
+            <td><strong>45,000</strong></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>1. 文创产品销售</td>
+            <td>27,000</td>
+            <td>预计售出 1000 件，均价 27 元</td>
+        </tr>
+        <tr>
+            <td>2. 会员订阅服务</td>
+            <td>13,000</td>
+            <td>200 人 x 65 元/年</td>
+        </tr>
+        <tr>
+            <td>3. 广告赞助</td>
+            <td>5,000</td>
+            <td>周边商户赞助</td>
+        </tr>
+        <tr>
+            <td><strong>减：营业成本</strong></td>
+            <td><strong>12,000</strong></td>
+            <td>文创制作成本</td>
+        </tr>
+        <tr>
+            <td><strong>减：期间费用</strong></td>
+            <td><strong>4,000</strong></td>
+            <td>营销推广及服务器运维</td>
+        </tr>
+        <tr>
+            <td><strong>二、营业利润</strong></td>
+            <td><strong>29,000</strong></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><strong>减：公益支出 (TNR)</strong></td>
+            <td><strong>15,000</strong></td>
+            <td>约覆盖 40-50 只猫的绝育手术</td>
+        </tr>
+        <tr>
+            <td><strong>三、净利润</strong></td>
+            <td><strong>14,000</strong></td>
+            <td>用于团队激励及次年研发投入</td>
+        </tr>
+    </table>
+
+    <h2>8.2 盈亏平衡分析</h2>
+    <div class="indent">
+        <p>固定成本 = 1,000 元（主要是技术设施费用）</p>
+        <p>平均单品毛利 ≈ 15 元</p>
+        <p>盈亏平衡点销量 = 1,000 / 15 ≈ <strong>67 件</strong></p>
+        <p><strong>结论：</strong>项目具有极低的启动成本，仅需售出 67 件文创即可回本，财务风险极低。</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>九、 风险分析与对策 (Risk Management)</h1>
+    <div class="indent">
+        <h3>1. 安全风险</h3>
+        <p><strong>风险描述：</strong>学生在拍摄或投喂时被流浪猫抓伤。</p>
+        <p><strong>对策：</strong>小程序内强制阅读《安全互动指南》；在文创产品中附赠创可贴与狂犬疫苗科普卡片；购买公众责任险。</p>
+
+        <h3>2. 舆论风险</h3>
+        <p><strong>风险描述：</strong>资金去向不透明，遭到质疑。</p>
+        <p><strong>对策：</strong>建立全透明的财务公示制度。每做一只猫的绝育，都在小程序上传医院开具的发票和手术照片（打码处理），实现“专款专用”。</p>
+
+        <h3>3. 知识产权风险</h3>
+        <p><strong>风险描述：</strong>AIGC 生成图像的版权争议。</p>
+        <p><strong>对策：</strong>团队使用付费版 Midjourney 并人工进行 PS 二次创作，确保拥有商用版权；申请“联大喵星”图形商标保护。</p>
+    </div>
+
+    <h1>十、 创业团队介绍 (Team)</h1>
+    
+    <div class="indent">
+        <h3>项目负责人 (CEO)：曹红宇</h3>
+        <p><strong>背景：</strong>[您的专业]在读，全栈开发者，拥有丰富的自媒体运营与内容创作经验。</p>
+        <p><strong>职责：</strong>负责项目整体战略规划、技术架构搭建及 Prompt 提示词工程设计。</p>
+
+        <h3>技术合伙人 (CTO)：李明（化名）</h3>
+        <p><strong>背景：</strong>软件工程专业，擅长 React Native 开发与数据库管理。</p>
+        <p><strong>职责：</strong>负责小程序前端实现与后台系统维护。</p>
+
+        <h3>运营合伙人 (CMO)：王雅（化名）</h3>
+        <p><strong>背景：</strong>市场营销专业，校爱心社骨干，擅长活动策划。</p>
+        <p><strong>职责：</strong>负责线下地推活动策划、志愿者招募及文创产品选品。</p>
+    </div>
+
+</body>
+</html>

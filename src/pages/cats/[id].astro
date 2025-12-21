@@ -105,6 +105,12 @@ const radarData = {
                         <span class="text-stone-400 text-xs block mb-1">校区</span>
                         <span class="text-xl border-b-2 border-cinnabar/30 pb-1">{campusMap[data.campus]}</span>
                     </div>
+                    {data.resident_point && (
+                        <div class="font-serif">
+                            <span class="text-stone-400 text-xs block mb-1">常驻据点</span>
+                            <span class="text-lg">{data.resident_point}</span>
+                        </div>
+                    )}
                     <div class="font-serif">
                         <span class="text-stone-400 text-xs block mb-1">花色</span>
                         <span class="text-lg">{data.physical_traits.coat_color}</span>
