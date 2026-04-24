@@ -54,6 +54,8 @@ const radarData = {
   <div class="min-h-screen bg-rice-paper relative overflow-hidden">
     <!-- Background Decor -->
     <div class="fixed top-0 left-0 w-full h-full opacity-5 pointer-events-none z-0" style="background-image: url('/noise.png');"></div>
+    <!-- Campus Outline Background -->
+    <div class="fixed bottom-0 right-0 w-3/4 h-3/4 opacity-[0.10] pointer-events-none z-0 bg-no-repeat bg-contain bg-right-bottom mix-blend-multiply" style="background-image: url('/campus_outline.png');"></div>
     <div class="fixed -right-20 top-20 text-[20rem] font-serif text-stone-100 font-bold select-none z-0 writing-vertical-rl opacity-50">
         {data.name_cn.charAt(0)}
     </div>
@@ -96,7 +98,7 @@ const radarData = {
                     <h1 class="text-5xl md:text-7xl font-serif font-bold text-ink tracking-widest leading-normal">
                         {data.name_cn}
                     </h1>
-                    {data.name_en && <span class="text-stone-400 text-sm tracking-widest mt-4 font-sans rotate-90 md:rotate-0">{data.name_en}</span>}
+                    {data.name_en && <span class="text-stone-400 text-sm tracking-widest mt-4 font-sans">{data.name_en}</span>}
                 </div>
 
                 <!-- Basic Stats -->
@@ -207,6 +209,23 @@ const radarData = {
                     <p class="text-stone-400 text-sm">暂无社交记录，是一只独狼。</p>
                 )}
             </LatticeCard>
+
+            <!-- Section 4: Photo Gallery -->
+            {data.photos && data.photos.length > 0 && (
+                <LatticeCard className="md:col-span-2">
+                    <h3 class="font-serif text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="text-cinnabar">✦</span> 影像记录
+                    </h3>
+                    <div class="columns-2 md:columns-3 gap-4 space-y-4">
+                        {data.photos.map(photo => (
+                            <div class="break-inside-avoid rounded-lg overflow-hidden border border-stone-200 shadow-sm group relative">
+                                <img src={photo} loading="lazy" alt={`Photo of ${data.name_cn}`} class="w-full h-auto block hover:scale-105 transition-transform duration-500" />
+                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors pointer-events-none"></div>
+                            </div>
+                        ))}
+                    </div>
+                </LatticeCard>
+            )}
 
         </div>
 

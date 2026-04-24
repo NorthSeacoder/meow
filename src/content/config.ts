@@ -11,6 +11,7 @@ const catsCollection = defineCollection({
     campus: z.enum(['north_fourth_ring', 'xueyuan_road', 'waiguan_xiejie', 'other']),
     resident_point: z.string().optional(),
     avatar_url: z.string().optional(),
+    photos: z.array(z.string()).optional(),
     physical_traits: z.object({
       coat_color: z.enum(['solid', 'tabby', 'orange', 'cow', 'calico', 'other']),
       gender: z.enum(['male', 'female', 'unknown']),
